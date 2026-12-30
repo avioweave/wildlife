@@ -1,5 +1,8 @@
 # AvioWeave Wildlife
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 Native small wildlife for browser flight sims: birds, fish, turtles, frogs, toads and similar species.
 
 Part of the [AvioWeave](https://github.com/avioweave) family.
