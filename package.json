@@ -1,0 +1,38 @@
+{
+  "name": "@avioweave/wildlife",
+  "version": "0.1.0",
+  "description": "AvioWeave Wildlife: procedural three.js animals native to the Front Royal / Shenandoah Valley area -- Eastern Bluebird, Canada Goose, Smallmouth Bass, Eastern Painted Turtle and American Bullfrog -- each with idle plus a real locomotion cycle (fly, walk, swim or hop), and the bullfrog wired to @avioweave/growth's age lifecycle for a real tadpole-to-adult metamorphosis. Part of the AvioWeave family.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser-demo.mjs"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "devDependencies": {
+    "three": "^0.170.0",
+    "@avioweave/growth": "github:avioweave/growth#main"
+  },
+  "keywords": [
+    "avioweave", "three", "threejs", "procedural", "wildlife", "animals", "birds", "fish",
+    "amphibians", "reptiles", "flight-simulator", "shenandoah-valley"
+  ],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "homepage": "https://avioweave.github.io/wildlife/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avioweave/wildlife.git"
+  }
+}

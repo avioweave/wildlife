@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Wildlife demo</title>
+<meta name="description" content="Procedural three.js wildlife native to the Front Royal / Shenandoah Valley area -- bluebird, goose, bass, painted turtle and bullfrog -- with idle, walk, swim, fly and hop animation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AvioWeave Wildlife">
+<meta property="og:description" content="Procedural three.js wildlife: bluebird, goose, bass, painted turtle and bullfrog, with idle/walk/swim/fly/hop animation and a real growth-engine-driven tadpole-to-adult metamorphosis.">
+<meta property="og:url" content="https://avioweave.github.io/wildlife/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="demo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/", "@avioweave/growth": "./vendor/avioweave-growth/index.js" } }</script>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+<header>
+  <h1>AvioWeave Wildlife <small>demo</small></h1>
+  <p class="lede">Native Shenandoah Valley wildlife, procedurally built. Drag to orbit, scroll to zoom.
+    <a href="https://github.com/avioweave/wildlife#readme">How it's built</a></p>
+</header>
+<main>
+  <figure class="view" id="view">
+    <canvas id="scene" tabindex="0" aria-label="3D view of the selected animal"></canvas>
+    <p class="nogl" hidden>This browser can't draw 3D (no WebGL 2), so the animal can't be shown.</p>
+    <output id="stats" class="stats"></output>
+  </figure>
+  <aside class="side">
+    <fieldset>
+      <legend>Animal</legend>
+      <label>Species <select id="species"></select></label>
+      <label>Animation <select id="mode"></select></label>
+      <label id="ageRow" hidden>Age (years, bullfrog only) <input type="range" id="age" min="0" max="5" step="0.02" value="2">
+        <span id="ageOut"></span></label>
+    </fieldset>
+    <fieldset>
+      <legend>About this species</legend>
+      <dl class="info" id="info"></dl>
+    </fieldset>
+  </aside>
+</main>
+<footer>
+  Part of the <a href="https://github.com/avioweave">AvioWeave</a> family. Bullfrog age/metamorphosis driven by
+  <a href="https://github.com/avioweave/growth">@avioweave/growth</a>'s age-lifecycle engine. MIT licensed.
+</footer>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

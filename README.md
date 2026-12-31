@@ -2,7 +2,6 @@
 
 <img src="icon.svg" width="72" height="72" alt="icon" align="right">
 
-
 Native small wildlife for browser flight sims: birds, fish, turtles, frogs, toads and similar species.
 
 Part of the [AvioWeave](https://github.com/avioweave) family.
@@ -18,3 +17,67 @@ against real local sources before adding anything), covering:
   being forced in
 
 > **Working codename — not yet confirmed by Lewis.**
+
+## Species (v0.1.0)
+
+Five species, one per category this repo is scoped to, picked for being genuinely common/native to the
+Shenandoah Valley (Virginia DWR species pages, Cornell Lab of Ornithology, and standard field guides —
+common-knowledge facts, not single-source citations):
+
+| Species | Category | Animation | Notes |
+| --- | --- | --- | --- |
+| Eastern Bluebird (*Sialia sialis*) | bird | idle, fly | perching songbird, not a flocking/bird-strike species |
+| Canada Goose (*Branta canadensis*) | bird | idle, walk, fly | flocking, grazes, a real bird-strike-risk species near runways |
+| Smallmouth Bass (*Micropterus dolomieu*) | fish | idle, swim | tied to [Water](https://github.com/avioweave/water) habitats |
+| Eastern Painted Turtle (*Chrysemys picta picta*) | reptile | idle, walk | Virginia's most widespread basking turtle |
+| American Bullfrog (*Lithobates catesbeianus*) | amphibian | idle, hop | real tadpole-to-adult metamorphosis, see below |
+
+Birds, fish and turtle are built with a segmented-spine/articulated-limb low-poly rig (see `src/bird.js`,
+`src/fish.js`, `src/turtle.js`) so idle and locomotion animation bends real joints, not just the whole mesh.
+
+## Growth engine: a real adopter of `@avioweave/growth`
+
+The bullfrog is this repo's one species wired to [`@avioweave/growth`](https://github.com/avioweave/growth)'s
+age-based lifecycle resolver (`stageAt`/`blend`) — see `src/lifecycle.js`. A bullfrog's egg → tadpole → froglet
+→ adult transition is a genuinely different example from growth's own two built-in demos (`HUMAN_LIFE_STAGES`,
+`HONEYBEE_WORKER_LIFECYCLE`): unlike those, a frog visibly **reshapes its body** as it ages — the tail shrinks
+away continuously while hind/front legs grow in — so `morphState()` blends `tailFrac`/`legFrac`/`bodyFrac`
+instead of just a size. The demo's age slider drives this live via `buildFrog(...).applyAge(years)`.
+
+Age timeline is a reasonable estimate from standard herpetology references, documented in `src/lifecycle.js`:
+bullfrog tadpoles are unusually long-lived (often a year or more before metamorphosing) compared to most frogs.
+
+## API
+
+Plain ES modules, `three` peer dependency, no build step.
+
+```js
+import { buildSpecies, SPECIES_KEYS, CATALOG } from '@avioweave/wildlife';
+
+const { group, animate } = buildSpecies('eastern-bluebird', { seed: 7 });
+scene.add(group);
+// in the render loop:
+animate(elapsedSeconds, 'fly'); // one of CATALOG[key].locomotion
+```
+
+- `buildSpecies(key, opts)` → `{ group, animate(t, mode), species }` (and for the bullfrog, also
+  `applyAge(years, u)` / `getMorph()`).
+- `CATALOG`, `SPECIES_KEYS`, `CATEGORIES` — the species table and metadata.
+- `buildBird`, `buildFish`, `buildTurtle`, `buildFrog` — the individual builders, if you want to bypass the
+  catalog lookup.
+- `BULLFROG_LIFECYCLE`, `morphState` — the bullfrog's growth-engine wiring, re-exported for direct use.
+
+## Demo
+
+[avioweave.github.io/wildlife](https://avioweave.github.io/wildlife/) — pick a species, pick its animation
+(idle/walk/swim/fly/hop per species), and for the bullfrog, drag the age slider to watch it metamorphose live.
+
+## Tests
+
+`npm test` runs `node --test test/*.test.mjs`: catalog shape/scope checks (stays inside this repo's small-
+wildlife scope, doesn't drift into Menagerie's larger-animal territory), determinism, real-geometry checks for
+every species, every locomotion mode animating without throwing, and the bullfrog's growth-lifecycle ordering
+and body-reshape behavior.
+
+`npm run test:browser` drives the live demo headlessly (Playwright) and checks for real rendered pixels and a
+clean console across every species/mode — see `test/browser-demo.mjs`.
