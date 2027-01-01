@@ -1,20 +1,24 @@
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 
 export { CATALOG, CATEGORIES, SPECIES_KEYS } from './catalog.js';
 export { makeRng, between } from './rng.js';
 export { BULLFROG_LIFECYCLE, morphState } from './lifecycle.js';
 export { buildBird, BIRD_PRESETS } from './bird.js';
-export { buildFish } from './fish.js';
-export { buildTurtle } from './turtle.js';
+export { buildFish, FISH_PRESETS } from './fish.js';
+export { buildTurtle, TURTLE_PRESETS } from './turtle.js';
 export { buildFrog } from './frog.js';
+export { buildSnake, SNAKE_PRESETS } from './snake.js';
+export { buildMammal, MAMMAL_PRESETS } from './mammal.js';
 
 import { CATALOG } from './catalog.js';
 import { buildBird } from './bird.js';
 import { buildFish } from './fish.js';
 import { buildTurtle } from './turtle.js';
 import { buildFrog } from './frog.js';
+import { buildSnake } from './snake.js';
+import { buildMammal } from './mammal.js';
 
-const BUILDERS = { bird: buildBird, fish: buildFish, turtle: buildTurtle, frog: buildFrog };
+const BUILDERS = { bird: buildBird, fish: buildFish, turtle: buildTurtle, frog: buildFrog, snake: buildSnake, mammal: buildMammal };
 
 /**
  * Build any cataloged species by its key (e.g. 'american-bullfrog'). Returns { group, animate, species, ...extra }

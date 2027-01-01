@@ -13,6 +13,10 @@ export const BIRD_PRESETS = {
     bodyColor: 0x2b2b2b, bellyColor: 0xe9e4d6, bodyLen: 0.5, bodyRad: 0.16, headRad: 0.07,
     wingLen: 0.42, wingRad: 0.1, legLen: 0.22, flapHz: 2.6, canWalk: true, neckLen: 0.38,
   },
+  cardinal: {
+    bodyColor: 0xc5222b, bellyColor: 0xe05a5a, bodyLen: 0.095, bodyRad: 0.042, headRad: 0.034,
+    wingLen: 0.085, wingRad: 0.028, legLen: 0.03, flapHz: 7, canWalk: false, crest: true,
+  },
 };
 
 export function buildBird(preset = 'bluebird', opts = {}) {
@@ -52,6 +56,12 @@ export function buildBird(preset = 'bluebird', opts = {}) {
   beak.rotation.x = Math.PI / 2;
   beak.position.set(0, head.position.y, head.position.z + cfg.headRad * 0.9);
   headPivot.add(beak);
+  if (cfg.crest) {
+    const crest = new THREE.Mesh(new THREE.ConeGeometry(cfg.headRad * 0.3, cfg.headRad * 1.1, 5), bodyMat);
+    crest.position.set(0, head.position.y + cfg.headRad * 0.9, head.position.z - cfg.headRad * 0.1);
+    crest.rotation.x = -0.4;
+    headPivot.add(crest);
+  }
 
   const tail = new THREE.Mesh(new THREE.ConeGeometry(cfg.bodyRad * 0.9, cfg.bodyLen * 0.7, 6), bodyMat);
   tail.rotation.x = Math.PI / 2 + 0.35;

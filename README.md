@@ -18,22 +18,34 @@ against real local sources before adding anything), covering:
 
 > **Working codename — not yet confirmed by Lewis.**
 
-## Species (v0.1.0)
+## Species (v0.2.0)
 
-Five species, one per category this repo is scoped to, picked for being genuinely common/native to the
-Shenandoah Valley (Virginia DWR species pages, Cornell Lab of Ornithology, and standard field guides —
-common-knowledge facts, not single-source citations):
+Eleven species across this repo's five categories (bird, fish, reptile, amphibian, small mammal), picked
+for being genuinely common/native to the Shenandoah Valley (Virginia DWR species pages, Cornell Lab of
+Ornithology, and standard field guides -- common-knowledge facts, not single-source citations):
 
 | Species | Category | Animation | Notes |
 | --- | --- | --- | --- |
 | Eastern Bluebird (*Sialia sialis*) | bird | idle, fly | perching songbird, not a flocking/bird-strike species |
 | Canada Goose (*Branta canadensis*) | bird | idle, walk, fly | flocking, grazes, a real bird-strike-risk species near runways |
+| Northern Cardinal (*Cardinalis cardinalis*) | bird | idle, fly | Virginia's state bird; crested, non-flocking, year-round resident |
 | Smallmouth Bass (*Micropterus dolomieu*) | fish | idle, swim | tied to [Water](https://github.com/avioweave/water) habitats |
+| Brook Trout (*Salvelinus fontinalis*) | fish | idle, swim | Virginia's state fish; native to cold Shenandoah National Park headwaters |
 | Eastern Painted Turtle (*Chrysemys picta picta*) | reptile | idle, walk | Virginia's most widespread basking turtle |
+| Eastern Box Turtle (*Terrapene carolina carolina*) | reptile | idle, walk | terrestrial, hinged shell can fully close; Virginia state reptile |
+| Copperhead (*Agkistrodon contortrix*) | reptile | idle, slither | the only venomous snake common around Front Royal |
 | American Bullfrog (*Lithobates catesbeianus*) | amphibian | idle, hop | real tadpole-to-adult metamorphosis, see below |
+| Raccoon (*Procyon lotor*) | mammal | idle, walk | black facial mask, ringed tail, common near water |
+| Virginia Opossum (*Didelphis virginiana*) | mammal | idle, walk | North America's only native marsupial; naked prehensile tail |
 
-Birds, fish and turtle are built with a segmented-spine/articulated-limb low-poly rig (see `src/bird.js`,
-`src/fish.js`, `src/turtle.js`) so idle and locomotion animation bends real joints, not just the whole mesh.
+Birds, fish and turtles are built with a segmented-spine/articulated-limb low-poly rig (see `src/bird.js`,
+`src/fish.js`, `src/turtle.js`), snakes use a longer tapering spine with no legs/fins (`src/snake.js`), and
+small mammals use a shared quadruped rig with species-specific markings (`src/mammal.js`) -- idle and
+locomotion animation all bend real joints, not just the whole mesh.
+
+This repo stays scoped to small-to-medium native wildlife. Larger-bodied native species (white-tailed deer,
+black bear, coyote) and any conservation-park exotics or farm livestock belong to
+[Menagerie](https://github.com/avioweave/menagerie) instead -- see that repo's README for the exact line.
 
 ## Growth engine: a real adopter of `@avioweave/growth`
 
@@ -63,8 +75,8 @@ animate(elapsedSeconds, 'fly'); // one of CATALOG[key].locomotion
 - `buildSpecies(key, opts)` → `{ group, animate(t, mode), species }` (and for the bullfrog, also
   `applyAge(years, u)` / `getMorph()`).
 - `CATALOG`, `SPECIES_KEYS`, `CATEGORIES` — the species table and metadata.
-- `buildBird`, `buildFish`, `buildTurtle`, `buildFrog` — the individual builders, if you want to bypass the
-  catalog lookup.
+- `buildBird`, `buildFish`, `buildTurtle`, `buildFrog`, `buildSnake`, `buildMammal` — the individual
+  builders, if you want to bypass the catalog lookup.
 - `BULLFROG_LIFECYCLE`, `morphState` — the bullfrog's growth-engine wiring, re-exported for direct use.
 
 ## Demo
@@ -75,9 +87,10 @@ animate(elapsedSeconds, 'fly'); // one of CATALOG[key].locomotion
 ## Tests
 
 `npm test` runs `node --test test/*.test.mjs`: catalog shape/scope checks (stays inside this repo's small-
-wildlife scope, doesn't drift into Menagerie's larger-animal territory), determinism, real-geometry checks for
-every species, every locomotion mode animating without throwing, and the bullfrog's growth-lifecycle ordering
-and body-reshape behavior.
+to-medium-wildlife scope, doesn't drift into Menagerie's larger-animal/livestock territory), determinism,
+real-geometry checks for every species, every locomotion mode animating without throwing, per-builder rig
+checks (diagonal gaits for turtles/mammals, spine-bend for fish/snakes), and the bullfrog's growth-lifecycle
+ordering and body-reshape behavior.
 
 `npm run test:browser` drives the live demo headlessly (Playwright) and checks for real rendered pixels and a
 clean console across every species/mode — see `test/browser-demo.mjs`.

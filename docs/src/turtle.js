@@ -4,10 +4,20 @@
 import * as THREE from 'three';
 import { makeRng, between } from './rng.js';
 
+export const TURTLE_PRESETS = {
+  'painted-turtle': {
+    shellColor: 0x3f4a2a, markColor: 0xb5542b, skinColor: 0x3a5a2e, shellLen: 0.16, domeFactor: 1,
+  },
+  'box-turtle': {
+    shellColor: 0x4a3a22, markColor: 0xd9a63e, skinColor: 0x6b5a3a, shellLen: 0.14, domeFactor: 1.7,
+  },
+};
+
 export function buildTurtle(preset = 'painted-turtle', opts = {}) {
+  const cfg = TURTLE_PRESETS[preset] || TURTLE_PRESETS['painted-turtle'];
   const rng = makeRng(opts.seed ?? 1);
   const scale = opts.scale ?? 1;
-  const shellColor = 0x3f4a2a, markColor = 0xb5542b, skinColor = 0x3a5a2e;
+  const shellColor = cfg.shellColor, markColor = cfg.markColor, skinColor = cfg.skinColor;
 
   const group = new THREE.Group();
   group.name = `turtle-${preset}`;
@@ -15,7 +25,8 @@ export function buildTurtle(preset = 'painted-turtle', opts = {}) {
   const markMat = new THREE.MeshStandardMaterial({ color: markColor, roughness: 0.6 });
   const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.7 });
 
-  const shellLen = 0.16, shellH = 0.055;
+  // box turtles carry a genuinely taller, more domed carapace than a painted turtle's flatter basking shell
+  const shellLen = cfg.shellLen, shellH = 0.055 * cfg.domeFactor;
   const carapace = new THREE.Mesh(new THREE.SphereGeometry(shellLen * 0.6, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), shellMat);
   carapace.scale.set(1, shellH / (shellLen * 0.6), 0.82);
   carapace.position.y = shellH * 0.95;

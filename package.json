@@ -1,7 +1,7 @@
 {
   "name": "@avioweave/wildlife",
-  "version": "0.1.0",
-  "description": "AvioWeave Wildlife: procedural three.js animals native to the Front Royal / Shenandoah Valley area -- Eastern Bluebird, Canada Goose, Smallmouth Bass, Eastern Painted Turtle and American Bullfrog -- each with idle plus a real locomotion cycle (fly, walk, swim or hop), and the bullfrog wired to @avioweave/growth's age lifecycle for a real tadpole-to-adult metamorphosis. Part of the AvioWeave family.",
+  "version": "0.2.0",
+  "description": "AvioWeave Wildlife: procedural three.js animals native to the Front Royal / Shenandoah Valley area -- 11 species across birds, fish, reptiles, amphibians and small mammals (bluebird, goose, cardinal, smallmouth bass, brook trout, painted turtle, box turtle, copperhead, bullfrog, raccoon, opossum) -- each with idle plus a real locomotion cycle (fly, walk, swim, slither or hop), and the bullfrog wired to @avioweave/growth's age lifecycle for a real tadpole-to-adult metamorphosis. Part of the AvioWeave family.",
   "type": "module",
   "main": "src/index.js",
   "exports": {

@@ -3,11 +3,21 @@
 import * as THREE from 'three';
 import { makeRng, between } from './rng.js';
 
+export const FISH_PRESETS = {
+  bass: {
+    bodyColor: 0x4f6b3a, bellyColor: 0xcdbf8f, finColor: 0x33451f, length: 0.34, maxRad: 0.06, spots: false,
+  },
+  'brook-trout': {
+    bodyColor: 0x2e4d3d, bellyColor: 0xe8734a, finColor: 0x1f3a2e, length: 0.22, maxRad: 0.035, spots: true,
+  },
+};
+
 export function buildFish(preset = 'bass', opts = {}) {
+  const cfg = FISH_PRESETS[preset] || FISH_PRESETS.bass;
   const rng = makeRng(opts.seed ?? 1);
   const scale = opts.scale ?? 1;
-  const bodyColor = 0x4f6b3a, bellyColor = 0xcdbf8f, finColor = 0x33451f;
-  const length = 0.34, maxRad = 0.06;
+  const bodyColor = cfg.bodyColor, bellyColor = cfg.bellyColor, finColor = cfg.finColor;
+  const length = cfg.length, maxRad = cfg.maxRad;
 
   const group = new THREE.Group();
   group.name = `fish-${preset}`;
@@ -67,6 +77,18 @@ export function buildFish(preset = 'bass', opts = {}) {
     pivots[0].add(fin);
     return fin;
   });
+
+  if (cfg.spots) {
+    // brook trout's pale spots along the flank -- small flattened discs, not a texture
+    const spotMat = new THREE.MeshStandardMaterial({ color: 0xe8d9a0, roughness: 0.5 });
+    for (let i = 0; i < 6; i++) {
+      const spot = new THREE.Mesh(new THREE.CircleGeometry(maxRad * 0.12, 6), spotMat);
+      spot.rotation.y = Math.PI / 2;
+      const segIdx = 1 + (i % 3);
+      pivots[Math.min(segIdx, pivots.length - 1)].add(spot);
+      spot.position.set(segLen * 0.2, maxRad * 0.1, (i % 2 === 0 ? 1 : -1) * maxRad * 0.55);
+    }
+  }
 
   group.scale.setScalar(scale);
   group.userData.jitter = between(rng, 0.85, 1.15);
