@@ -46,15 +46,24 @@ export function buildSnake(preset = 'copperhead', opts = {}) {
     parent = pivot;
   }
 
-  // triangular pit-viper head, wider than the neck
+  // triangular pit-viper head, wider than the neck: a real field mark (with the vertical-slit pupil below)
+  // for telling a venomous pit viper from a harmless round-headed snake at a glance.
   const head = new THREE.Mesh(new THREE.ConeGeometry(cfg.maxRad * 1.3, cfg.maxRad * 1.8, 5), headMat);
   head.rotation.z = -Math.PI / 2;
   head.position.set(cfg.maxRad * 0.6, cfg.maxRad * 0.4, 0);
   pivots[0].add(head);
   const eyes = [-1, 1].map((side) => {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(cfg.maxRad * 0.12, 6, 6), new THREE.MeshStandardMaterial({ color: 0x0a0a0a }));
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(cfg.maxRad * 0.12, 6, 6), new THREE.MeshStandardMaterial({ color: 0xc9a227 }));
     eye.position.set(cfg.maxRad * 0.7, cfg.maxRad * 0.55, side * cfg.maxRad * 0.4);
     pivots[0].add(eye);
+    // Vertical-slit pupil -- along with the broad triangular head, this is one of the two field marks
+    // Virginia field guides use to tell a pit viper (copperhead) from a harmless round-pupiled snake at a
+    // glance. A tiny flattened sphere reads as a slit at this scale without needing real pupil geometry.
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(cfg.maxRad * 0.06, 5, 5), new THREE.MeshStandardMaterial({ color: 0x0a0a0a }));
+    pupil.position.set(cfg.maxRad * 0.1, 0, side * cfg.maxRad * 0.03);
+    pupil.scale.set(0.35, 1.8, 0.35);
+    pupil.userData.isPupil = true;
+    eye.add(pupil);
     return eye;
   });
   const tonguePivot = new THREE.Group();

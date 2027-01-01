@@ -22,7 +22,8 @@
   },
   "devDependencies": {
     "three": "^0.170.0",
-    "@avioweave/growth": "github:avioweave/growth#main"
+    "@avioweave/growth": "github:avioweave/growth#main",
+    "playwright": "^1.66.1"
   },
   "keywords": [
     "avioweave", "three", "threejs", "procedural", "wildlife", "animals", "birds", "fish",

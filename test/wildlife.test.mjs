@@ -1,9 +1,50 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   VERSION, CATALOG, CATEGORIES, SPECIES_KEYS, buildSpecies,
   buildBird, buildFish, buildTurtle, buildFrog, buildSnake, buildMammal, BULLFROG_LIFECYCLE, morphState,
+  SNAKE_PRESETS,
 } from '../src/index.js';
+
+const repoRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+
+test('docs/src/*.js mirrors src/*.js exactly (no build step, so these must stay byte-identical)', () => {
+  const srcDir = path.join(repoRoot, 'src');
+  const docsSrcDir = path.join(repoRoot, 'docs', 'src');
+  const srcFiles = fs.readdirSync(srcDir).filter((f) => f.endsWith('.js'));
+  assert.ok(srcFiles.length > 0, 'expected source files in src/');
+  for (const f of srcFiles) {
+    const docsFile = path.join(docsSrcDir, f);
+    assert.ok(fs.existsSync(docsFile), `docs/src/${f} is missing -- the live demo mirrors src/, copy it over`);
+    const srcContent = fs.readFileSync(path.join(srcDir, f), 'utf8');
+    const docsContent = fs.readFileSync(docsFile, 'utf8');
+    assert.equal(docsContent, srcContent, `docs/src/${f} has drifted from src/${f} -- the live demo no longer matches the library; copy src/${f} over docs/src/${f}`);
+  }
+});
+
+test('copperhead: triangular pit-viper head is wider than the neck (the real field mark vs. harmless snakes)', () => {
+  const { group } = buildSnake('copperhead', { seed: 1 });
+  const head = group.userData.parts.head;
+  head.geometry.computeBoundingBox();
+  const headWidth = head.geometry.boundingBox.max.z - head.geometry.boundingBox.min.z;
+  const cfg = SNAKE_PRESETS.copperhead;
+  const neckDiameter = cfg.maxRad * 2;
+  assert.ok(headWidth > neckDiameter * 1.15, 'the pit-viper head should read visibly wider than the neck, a real harmless-vs-venomous field mark');
+});
+
+test('copperhead: eyes render a vertical-slit pupil (pit-viper field mark), not a plain round dot', () => {
+  const { group } = buildSnake('copperhead', { seed: 1 });
+  const eyes = group.userData.parts.eyes;
+  assert.ok(eyes.length === 2, 'copperhead should have two eyes');
+  for (const eye of eyes) {
+    const pupil = eye.children.find((c) => c.userData.isPupil);
+    assert.ok(pupil, 'each eye should carry a pupil mesh distinct from the sclera sphere');
+    assert.ok(pupil.scale.y > pupil.scale.x * 1.5, 'the pupil should be flattened into a vertical slit, not round');
+  }
+});
 
 test('exports a version and a non-empty catalog', () => {
   assert.equal(typeof VERSION, 'string');
